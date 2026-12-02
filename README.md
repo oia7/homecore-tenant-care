@@ -6,6 +6,8 @@ A front door for the repairs, inspections, and spare parts that keep a home runn
 
 <img src="assets/homecore-house.webp" alt="Homecore’s cobalt-roof house illustration with a wrench" width="360">
 
+[Open the live demo](https://oia7.github.io/homecore-tenant-care/)
+
 ## Try the request flow
 
 Choose **Maintenance**, **Inspection**, or **Product request**. Enter sample details and add an optional photo, then choose **Preview request**. Select **Edit request** to make changes or **Done** to close the preview.
