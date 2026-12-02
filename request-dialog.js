@@ -25,15 +25,18 @@
   const submitResult = byId("request-result");
   const submitFeedback = byId("request-submit-feedback");
   const edit = byId("request-edit");
+  const whatsapp = byId("request-whatsapp");
+  const whatsappPhotoHint = byId("request-whatsapp-photo-hint");
   const fields = [
-    { input: byId("tenant-name"), preview: byId("request-review-name"), validation: "request.name.required" },
-    { input: phone, preview: byId("request-review-phone"), validation: "request.phone.invalid" },
-    { input: byId("tenant-building"), preview: byId("request-review-building"), validation: "request.building.required" },
-    { input: byId("tenant-locality"), preview: byId("request-review-locality"), validation: "request.locality.required" },
-    { input: byId("tenant-unit"), preview: byId("request-review-unit"), validation: "request.unit.required" },
-    { input: description, preview: byId("request-review-description"), validation: "request.details.required" },
+    { input: byId("tenant-name"), preview: byId("request-review-name"), label: "request.name", validation: "request.name.required" },
+    { input: phone, preview: byId("request-review-phone"), label: "request.phone", validation: "request.phone.invalid" },
+    { input: byId("tenant-building"), preview: byId("request-review-building"), label: "request.building", validation: "request.building.required" },
+    { input: byId("tenant-locality"), preview: byId("request-review-locality"), label: "request.locality", validation: "request.locality.required" },
+    { input: byId("tenant-unit"), preview: byId("request-review-unit"), label: "request.unit", validation: "request.unit.required" },
+    { input: description, preview: byId("request-review-description"), label: "request.details", validation: "request.details.required" },
   ];
 
+  const storeChat = "https://wa.me/966535076258";
   const requestTypes = new Set(["maintenance", "inspection", "product"]);
   const supportedPhotos = new Set(["image/jpeg", "image/png", "image/webp"]);
   const maxPhotoSize = 10_000_000;
@@ -73,6 +76,16 @@
     if (stage === "review") {
       title.textContent = t("request.review.title");
       reviewType.textContent = t(`request.${type.value}.type`);
+      const message = [
+        t("request.whatsapp.greeting"),
+        "",
+        `${t("request.type")}: ${reviewType.textContent}`,
+        ...fields.map(({ label, preview }) => `${t(label)}: ${preview.textContent}`),
+      ].join("\n");
+      const destination = new URL(storeChat);
+      destination.searchParams.set("text", message);
+      whatsapp.href = destination.href;
+      whatsappPhotoHint.hidden = !selectedPhoto;
       submitResult.hidden = !result.key;
       submitFeedback.textContent = result.key ? t(result.key) : "";
     }
@@ -104,6 +117,8 @@
     clearPhoto();
     fields.forEach(({ preview }) => { preview.textContent = ""; });
     result = {};
+    whatsapp.href = storeChat;
+    whatsappPhotoHint.hidden = true;
     showStage("form");
   }
 
@@ -124,7 +139,6 @@
   });
 
   close.addEventListener("click", () => dialog.close());
-  byId("request-done").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     resetDraft();
     openingTrigger?.focus({ preventScroll: true });

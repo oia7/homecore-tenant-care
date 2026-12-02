@@ -12,9 +12,9 @@
   <link rel="preload" href="assets/poppins-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
-  <script src="request-i18n.js" defer></script>
-  <script src="site-i18n.js" defer></script>
-  <script src="request-dialog.js" defer></script>
+  <script src="request-i18n.js?v=2" defer></script>
+  <script src="site-i18n.js?v=2" defer></script>
+  <script src="request-dialog.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -77,7 +77,7 @@
       <div class="section-heading">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="services.eyebrow">At your service</span></p>
         <h2 id="services-title" data-i18n="services.title">What can we help with?</h2>
-        <p data-i18n="services.description">Choose a request and try it with sample details.</p>
+        <p data-i18n="services.description">Choose a request to get started.</p>
       </div>
 
       <div class="service-grid">
@@ -108,7 +108,7 @@
     <section class="process wrap" id="how-it-works" aria-labelledby="process-title">
       <div class="process-inner">
         <div class="section-heading">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="process.eyebrow">Explore the demo</span></p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="process.eyebrow">From request to WhatsApp</span></p>
           <h2 id="process-title" data-i18n="nav.process">How it works</h2>
         </div>
         <ol class="steps">
@@ -120,12 +120,12 @@
           <li>
             <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg></span>
             <h3 data-i18n="process.secondTitle">Preview your request</h3>
-            <p data-i18n="process.secondDescription">Review your details and photo. Demo requests stay on this page.</p>
+            <p data-i18n="process.secondDescription">Check your details and any photo before opening WhatsApp.</p>
           </li>
           <li>
             <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg></span>
-            <h3 data-i18n="process.thirdTitle">Contact the store</h3>
-            <p data-i18n="process.thirdDescription">Use the WhatsApp button to open a chat with Homecore.</p>
+            <h3 data-i18n="process.thirdTitle">Send in WhatsApp</h3>
+            <p data-i18n="process.thirdDescription">Open your prefilled message and tap Send in WhatsApp.</p>
           </li>
         </ol>
       </div>
@@ -183,7 +183,7 @@
       <label class="form-field" for="tenant-phone">
         <span data-i18n="request.phone">WhatsApp number for follow-up</span>
         <input id="tenant-phone" name="tenantPhone" type="tel" autocomplete="tel" maxlength="30" required placeholder="050 123 4567" data-i18n-placeholder="request.phone.placeholder" aria-describedby="request-phone-help" dir="ltr">
-        <small class="form-hint" id="request-phone-help" data-i18n="request.phone.help">Use a sample number in this demo.</small>
+        <small class="form-hint" id="request-phone-help" data-i18n="request.phone.help">Homecore can use this number to follow up with you.</small>
       </label>
       <div class="form-row">
         <label class="form-field" for="tenant-building">
@@ -222,7 +222,7 @@
     </form>
 
     <section class="request-review" id="request-review" aria-labelledby="request-title" hidden>
-      <p class="request-intro" data-i18n="request.review.intro">Review your sample details and photo. This demo does not save or send requests.</p>
+      <p class="request-intro" data-i18n="request.review.intro">Check your details, then open WhatsApp and tap Send to share the request with Homecore.</p>
       <dl class="request-review-data">
         <div class="request-review-detail">
           <dt data-i18n="request.type">Request type</dt>
@@ -256,12 +256,13 @@
       <div class="request-review-photo" id="request-review-photo" hidden>
         <img id="request-review-photo-image" alt="" width="96" height="96">
         <span id="request-review-photo-name" dir="auto"></span>
+        <p id="request-whatsapp-photo-hint" data-i18n="request.whatsapp.photo" hidden>Attach this photo in WhatsApp before sending.</p>
       </div>
       <div class="request-result" id="request-result" hidden>
         <p class="form-feedback" id="request-submit-feedback" role="status" tabindex="-1"></p>
       </div>
       <div class="request-actions">
-        <button class="button button-primary" id="request-done" type="button" data-i18n="request.done">Done</button>
+        <a class="button button-primary" id="request-whatsapp" href="https://wa.me/966535076258" target="_blank" rel="noopener noreferrer" data-i18n="request.whatsapp.open">Open WhatsApp</a>
         <button class="button button-secondary" id="request-edit" type="button" data-i18n="request.edit">Edit request</button>
       </div>
     </section>
